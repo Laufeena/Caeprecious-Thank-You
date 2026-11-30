@@ -172,15 +172,44 @@
     </section>
 
     <!-- This section is hidden until the video finishes. -->
+   
+    <!-- Secure artwork gift revealed after animation -->
     <section id="finalGift" aria-label="Your artwork gift" aria-hidden="true">
-      <img class="artwork" src="Caeprecious_Artwork.png"
-           alt="Caeprecious singing under a warm golden spotlight" />
+
+      <img class="artwork" src="Caeprecious_Preview.jpg" alt="Caeprecious singing under a warm golden spotlight" />
+
       <h2 class="gift-caption">This is for You! ♡</h2>
-      <a class="download" href="Caeprecious_Artwork.png"
-         download="Caeprecious_Artwork.png">♡ Download your artwork</a>
-      <button id="replayButton" class="replay" type="button">
-        ↻ Watch the card again
-      </button>
+
+      <div class="secure-gift">
+
+        <h3>♡ Your private keepsake ♡</h3>
+
+        <p>
+          This artwork was made especially for you.
+          Enter your private access code to download
+          your original full-resolution artwork.
+        </p>
+
+        <form id="unlockForm" action="/api/download" method="POST">
+          <input type="password" id="accessCode" name="accessCode" placeholder="Enter your private access code" aria-label="Private access code" autocomplete="off" required />
+
+            <button id="unlockButton" class="download" type="submit">
+              ♡ Unlock &amp; Download Artwork
+            </button>
+        </form>
+
+        <p id="unlockStatus" role="status" aria-live="polite"></p>
+
+        <p class="copyright">
+          A personal gift for Caeprecious.<br>
+          With love, Azuhre &amp; Laufeena.<br>
+          All rights reserved by the original artist.
+        </p>
+      </div>
+
+        <button id="replayButton" class="replay" type="button">
+          ↻ Watch the card again
+        </button>
     </section>
   </main>
 
