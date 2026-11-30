@@ -139,8 +139,77 @@
     .replay:hover, .replay:focus-visible { border-color: var(--gold); }
     [hidden] { display: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before { animation-duration: .001s !important; scroll-behavior: auto !important; }
+    *, *::before { animation-duration: .001s !important; scroll-behavior: auto !important; }
     }
+    
+    /* Secure artwork download section */
+    .secure-gift {
+      width: min(100%, 440px);
+      padding: 25px;
+      margin: 10px auto;
+      background: rgba(255, 190, 220, 0.05);
+      border: 1px solid #a65f86;
+      border-radius: 20px;
+      box-shadow: 0 0 25px #f9badd15;
+    }
+
+    .secure-gift h3 {
+      color: #f9badd;
+      font-size: 23px;
+      font-weight: normal;
+      margin-top: 0;
+    }
+
+    .secure-gift p {
+      color: #e2d2e5;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    #accessCode {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin: 20px auto 15px;
+      border: 1px solid #a65f86;
+      border-radius: 12px;
+      background: #21182e;
+      color: #ffe1f0;
+      text-align: center;
+      font-size: 16px;
+      outline: none;
+    }
+
+    #accessCode:focus {
+      border-color: #f9badd;
+      box-shadow: 0 0 12px #f9badd40;
+    }
+
+    #accessCode::placeholder {
+      color: #bba2bd;
+    }
+
+    .secure-gift .download {
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .secure-gift .download:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #unlockStatus {
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    .secure-gift .copyright {
+      font-size: 11px;
+      color: #bba2bd;
+      margin-top: 22px;
+    }
+
   </style>
 </head>
 <body>
