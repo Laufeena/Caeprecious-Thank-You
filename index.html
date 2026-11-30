@@ -192,36 +192,36 @@
     const replayButton = document.getElementById('replayButton');
     const music = document.getElementById('backgroundMusic');
 
-  // Start background music when the animation plays.
-video.addEventListener('play', () => {
-  music.play().catch(() => {
-    console.log('Music playback requires user interaction.');
-  });
-});
+    // Start background music when the animation plays.
+    video.addEventListener('play', () => {
+      music.play().catch(() => {
+        console.log('Music playback requires user interaction.');
+      });
+    });
 
-// Pause music whenever the animation is paused.
-video.addEventListener('pause', () => {
-  music.pause();
-});
+    // Pause music whenever the animation is paused.
+    video.addEventListener('pause', () => {
+      music.pause();
+    });
 
-// Reveal the artwork when the animation finishes.
-video.addEventListener('ended', () => {
-  video.pause();
-  music.pause();
-  music.currentTime = 0;
+    // Reveal the artwork when the animation finishes.
+    video.addEventListener('ended', () => {
+      video.pause();
+      music.pause();
+      music.currentTime = 0;
+      
+      cardSection.hidden = true;
+      finalGift.classList.add('visible');
+      finalGift.setAttribute('aria-hidden', 'false');
 
-  cardSection.hidden = true;
-  finalGift.classList.add('visible');
-  finalGift.setAttribute('aria-hidden', 'false');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-// Handle video loading errors.
-video.addEventListener('error', () => {
-  status.textContent =
-    'The video could not load. Check that Thank_You_Animation.mp4 is uploaded beside index.html.';
-});
+    // Handle video loading errors.
+    video.addEventListener('error', () => {
+      status.textContent =
+        'The video could not load. Check that Thank_You_Animation.mp4 is uploaded beside index.html.';
+    });
 
     video.addEventListener('error', () => {
       status.textContent = 'The video could not load. Check that Thank_You_Animation.mp4 is uploaded beside index.html.';
